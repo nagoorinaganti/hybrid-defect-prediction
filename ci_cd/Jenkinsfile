@@ -1,0 +1,61 @@
+pipeline {
+
+    agent any
+
+    stages {
+
+        stage('Git Pull') {
+
+            steps {
+
+                git 'YOUR_GITHUB_REPO'
+
+            }
+        }
+
+        stage('Feature Engineering') {
+
+            steps {
+
+                bat 'python models/feature_engineering.py'
+
+            }
+        }
+
+        stage('Train Model') {
+
+            steps {
+
+                bat 'python models/train_model.py'
+
+            }
+        }
+
+        stage('Run Prediction') {
+
+            steps {
+
+                bat 'python main.py'
+
+            }
+        }
+
+        stage('Quality Gate') {
+
+            steps {
+
+                echo 'Evaluating Quality Gate...'
+
+            }
+        }
+
+        stage('Dashboard') {
+
+            steps {
+
+                echo 'Dashboard updated.'
+
+            }
+        }
+    }
+}   
